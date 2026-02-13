@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rick Unstoppable | Argentum Sports Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: #f5f3ef;
+    color: #1a1a1a;
+    line-height: 1.7;
+  }
+
+  .topbar {
+    background: #0d1117;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar .live-dot {
+    width: 7px; height: 7px;
+    background: #e53e3e;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .navbar {
+    background: #fff;
+    border-bottom: 3px solid #0d1117;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .navbar .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    color: #0d1117;
+  }
+  .navbar .logo span { color: #c9362c; }
+  .nav-links {
+    position: absolute;
+    right: 24px;
+    display: flex;
+    gap: 20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #555;
+  }
+  .nav-links a { text-decoration: none; color: inherit; }
+  .nav-links a:hover { color: #c9362c; }
+
+  .breaking {
+    background: #c9362c;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px 24px;
+    letter-spacing: 0.03em;
+  }
+  .breaking strong {
+    background: #fff;
+    color: #c9362c;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-right: 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 0;
+  }
+  .hero .tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #c9362c;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.1;
+    color: #0d1117;
+    margin-bottom: 16px;
+  }
+  .hero .subtitle {
+    font-size: 20px;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .hero .meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #ddd;
+  }
+  .meta .author { font-weight: 600; color: #333; }
+  .meta .divider { color: #ccc; }
+
+  .hero-image {
+    width: 100%;
+    aspect-ratio: 16/7;
+    background: linear-gradient(135deg, #0d1117 0%, #1e2a3a 40%, #2d1b30 70%, #0d1117 100%);
+    border-radius: 6px;
+    margin: 28px 0 8px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 50%, rgba(201,54,44,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 75% 40%, rgba(59,130,246,0.1) 0%, transparent 60%);
+  }
+  .hero-image .overlay-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    position: absolute;
+  }
+  .hero-image .scoreboard {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+  }
+  .scoreboard .player { text-align: center; }
+  .scoreboard .player .name {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .scoreboard .player .record {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+  .scoreboard .trophy {
+    font-size: 48px;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.4));
+  }
+  .scoreboard .vs {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+  }
+  .hero-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .article {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+  .article p {
+    font-size: 18px;
+    margin-bottom: 22px;
+    color: #2a2a2a;
+  }
+  .article .dateline {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .article h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: #0d1117;
+    margin: 40px 0 18px;
+    padding-top: 12px;
+    border-top: 2px solid #eee;
+  }
+  .article h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #c9362c;
+    margin: 28px 0 10px;
+  }
+
+  .pull-quote {
+    border-left: 4px solid #c9362c;
+    margin: 36px 0;
+    padding: 20px 28px;
+    background: #faf8f5;
+    font-size: 22px;
+    font-style: italic;
+    color: #333;
+    line-height: 1.5;
+  }
+  .pull-quote .attribution {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-style: normal;
+    color: #888;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .match-card {
+    background: #fff;
+    border: 1px solid #e0ddd8;
+    border-radius: 8px;
+    margin: 28px 0;
+    overflow: hidden;
+  }
+  .match-card-header {
+    background: #0d1117;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .match-card-header .round-tag {
+    background: rgba(255,255,255,0.12);
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+  }
+  .match-card-body {
+    padding: 20px;
+  }
+  .match-card-body .matchup {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0d1117;
+    margin-bottom: 6px;
+  }
+  .match-card-body .matchup .winner { color: #16a34a; }
+  .match-card-body .result-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 14px;
+  }
+  .match-card-body .narrative {
+    font-size: 16px;
+    line-height: 1.65;
+    color: #444;
+  }
+  .match-card-body .key-play {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: #faf8f5;
+    border-left: 3px solid #c9362c;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.55;
+  }
+  .match-card-body .key-play strong {
+    color: #c9362c;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+
+  .standings-wrapper {
+    margin: 36px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .standings-header {
+    background: #0d1117;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 12px 20px;
+  }
+  .standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+  }
+  .standings-table th {
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+  }
+  .standings-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .standings-table tr:last-child td { border-bottom: none; }
+  .standings-table tr.champion {
+    background: linear-gradient(90deg, rgba(255,215,0,0.08), transparent);
+  }
+  .standings-table .rank { font-weight: 700; color: #0d1117; width: 30px; }
+  .standings-table .player-name { font-weight: 700; color: #0d1117; }
+  .standings-table .record-cell { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .standings-table .record-cell.perfect { color: #16a34a; }
+  .standings-table .record-cell.loss { color: #c9362c; }
+  .standings-table .note { color: #777; font-size: 13px; }
+
+  .infobox {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 36px 0;
+    font-family: 'Inter', sans-serif;
+  }
+  .infobox .infobox-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #c9362c;
+    margin-bottom: 12px;
+  }
+  .infobox .infobox-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #444;
+  }
+  .infobox .infobox-row:last-child { border-bottom: none; }
+  .infobox .infobox-row .label { font-weight: 600; color: #222; }
+
+  .footer {
+    background: #0d1117;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    text-align: center;
+    padding: 28px 24px;
+    margin-top: 40px;
+  }
+  .footer strong { color: #fff; }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .scoreboard { gap: 18px; }
+    .scoreboard .player .name { font-size: 14px; }
+    .scoreboard .trophy { font-size: 36px; }
+    .match-card-body .matchup { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><span class="live-dot"></span> LIVE COVERAGE</div>
+  <div>Thursday, February 12, 2026 &bull; Argentum Game Server</div>
+</div>
+
+<nav class="navbar">
+  <div class="logo">ARGENTUM <span>SPORTS</span> NETWORK</div>
+  <div class="nav-links">
+    <a href="#">Standings</a>
+    <a href="#">Schedule</a>
+    <a href="#">Meta Analysis</a>
+    <a href="#">Players</a>
+  </div>
+</nav>
+
+<div class="breaking">
+  <strong>Final</strong> Rick completes perfect 4-0 sweep in Onslaught-Portal Sealed — Full match-by-match breakdown below
+</div>
+
+<div class="hero">
+  <div class="tag">Sealed Tournament &bull; Onslaught Block</div>
+  <h1>Rick Unstoppable in Argentum Sealed Showcase</h1>
+  <p class="subtitle">Pinging control, Exalted Angel dominance, and ruthless combat-step manipulation carry Rick to a flawless 4-0 finish as Samwise endures a brutal 0-5 night.</p>
+  <div class="meta">
+    <span class="author">Argentum Sports Desk</span>
+    <span class="divider">|</span>
+    <span>February 12, 2026 &bull; Server Junction</span>
+    <span class="divider">|</span>
+    <span>5 min read</span>
+  </div>
+</div>
+
+<div class="hero-image">
+  <div class="overlay-text">CHAMPION</div>
+  <div class="scoreboard">
+    <div class="player">
+      <div class="name">Joris</div>
+      <div class="record">2 – 1</div>
+    </div>
+    <div class="vs">2ND</div>
+    <div class="trophy">🏆</div>
+    <div class="player">
+      <div class="name" style="color: #ffd700;">Rick</div>
+      <div class="record" style="color: rgba(255,215,0,0.7);">4 – 0</div>
+    </div>
+    <div class="vs">3RD</div>
+    <div class="player">
+      <div class="name">Samwise</div>
+      <div class="record">0 – 5</div>
+    </div>
+  </div>
+</div>
+<div class="hero" style="padding-top: 0;">
+  <p class="hero-caption">Final standings from Thursday's Onslaught-Portal Sealed event on the Argentum Game Server.</p>
+</div>
+
+<article class="article">
+  <p><span class="dateline">Server Junction — </span>Strategic precision and ruthless board control were the defining themes of Thursday night's three-player <em>Onslaught-Portal</em> Sealed event. While the evening featured several veteran competitors, it was <strong>Rick</strong> who emerged as the apex predator, dismantling the field to secure a flawless undefeated record.</p>
+
+  <p>The tournament leaderboard told a story of total dominance — but the mechanical details of each match revealed something more: a masterclass in leveraging card advantage, utility effects, and instant-speed combat tricks to dismantle opponents before they could ever stabilize.</p>
+
+  <h2>Round-by-Round Breakdown</h2>
+
+  <!-- ROUND 1 -->
+  <div class="match-card">
+    <div class="match-card-header">
+      <span>Round 1</span>
+      <span class="round-tag">Tournament Opener</span>
+    </div>
+    <div class="match-card-body">
+      <div class="matchup"><span class="winner">Rick</span> vs. Joris</div>
+      <div class="result-line">Final — Rick wins at 13 life</div>
+      <p class="narrative">The tournament's most competitive game. Joris attempted to establish an early red-white aggressive front with <em>Goblin Piledriver</em> and <em>Mobilization</em>, looking to swarm the board before Rick could set up. Rick neutralized the threat with a high-toughness green core and flying support — a combination that Joris simply couldn't punch through.</p>
+      <div class="key-play">
+        <strong>Turning Point</strong><br>
+        Rick deployed <em>Exalted Angel</em>. Joris lacked an immediate answer to the lifelink flyer, allowing Rick to stabilize his life total. Rick then used <em>Piety Charm</em> during a critical combat step to protect his blockers, grinding Joris down to 0 while still sitting at a healthy 13 life.
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUND 2 -->
+  <div class="match-card">
+    <div class="match-card-header">
+      <span>Round 2</span>
+      <span class="round-tag">The Mulligan Trap</span>
+    </div>
+    <div class="match-card-body">
+      <div class="matchup"><span class="winner">Joris</span> vs. Samwise</div>
+      <div class="result-line">Final — Joris wins at 18 life &bull; Samwise concedes</div>
+      <p class="narrative">Samwise entered this match at a massive disadvantage after being forced to mulligan down to a five-card hand. Joris capitalized immediately, playing a relentless mid-range game that never let Samwise breathe.</p>
+      <div class="key-play">
+        <strong>Strategic Play</strong><br>
+        Joris leveraged <em>Dawning Purist</em> to pressure Samwise's enchantments while building a zombie-insect engine with <em>Nantuko Husk</em>. Every attempt to stabilize was met with sacrifice plays to win individual combat trades. Facing an insurmountable board state, Samwise conceded with Joris still sitting comfortably at 18 life.
+      </div>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    "Pinging effects are king in limited formats. Rick understood that better than anyone on the server Thursday night."
+    <div class="attribution">— Post-Match Technical Review</div>
+  </div>
+
+  <!-- ROUNDS 3 & 4 -->
+  <div class="match-card">
+    <div class="match-card-header">
+      <span>Rounds 3 & 4</span>
+      <span class="round-tag">The Embermage Lockdown</span>
+    </div>
+    <div class="match-card-body">
+      <div class="matchup"><span class="winner">Rick</span> vs. Samwise (×2)</div>
+      <div class="result-line">Round 3 — Samwise concedes &bull; Round 4 — Rick wins at 14 life</div>
+      <p class="narrative">The middle rounds were a showcase of Rick's tactical depth. Across two consecutive games against Samwise, Rick demonstrated complete control over the board — never allowing his opponent to develop a meaningful presence.</p>
+      <div class="key-play">
+        <strong>Round 3 — The Lock</strong><br>
+        Rick established a repeatable damage engine with <em>Embermage Goblin</em> and <em>Fever Charm</em>, repeatedly pinging Samwise's utility creatures off the board. Samwise attempted to find answers by cycling through his deck, but Rick's <em>Erratic Explosion</em> served as final insurance, forcing the concession.
+      </div>
+      <div class="key-play" style="margin-top: 10px;">
+        <strong>Round 4 — The Closer</strong><br>
+        A similar story. Rick deployed <em>Snapping Thragg</em> to punish Samwise for blocking, forcing unfavorable trades at every opportunity. Rick's ability to manipulate the First Strike Combat Damage step was the nail in the coffin — a swift victory with 14 life remaining.
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUND 5 -->
+  <div class="match-card">
+    <div class="match-card-header">
+      <span>Round 5</span>
+      <span class="round-tag">The Attrition War</span>
+    </div>
+    <div class="match-card-body">
+      <div class="matchup"><span class="winner">Joris</span> vs. Samwise</div>
+      <div class="result-line">Final — Samwise concedes at 21:48 UTC &bull; Longest game of the night</div>
+      <p class="narrative">The night's final match was its longest. Samwise, battered but determined, shifted to a survival strategy built around <em>Ancestor's Prophet</em> and life gain from <em>Renewed Faith</em>. For a while, it worked — the game devolved into a massive stack of priority passes as both players jockeyed for advantage.</p>
+      <div class="key-play">
+        <strong>Turning Point</strong><br>
+        Joris built a superior army of <em>Skirk Commandos</em> and <em>Wirewood Elves</em>, then successfully resolved <em>Overwhelming Instinct</em>. The card draw engine allowed Joris to out-gas Samwise entirely. Unable to keep pace, Samwise conceded at 21:48 UTC.
+      </div>
+    </div>
+  </div>
+
+  <h2>Final Standings</h2>
+
+  <div class="standings-wrapper">
+    <div class="standings-header">Onslaught-Portal Sealed — Final Results</div>
+    <table class="standings-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Player</th>
+          <th>Record</th>
+          <th>Key Strategy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="champion">
+          <td class="rank">🏆</td>
+          <td class="player-name">Rick</td>
+          <td class="record-cell perfect">4 – 0</td>
+          <td class="note">Angel flyers & pinging control</td>
+        </tr>
+        <tr>
+          <td class="rank">2</td>
+          <td class="player-name">Joris</td>
+          <td class="record-cell">2 – 1</td>
+          <td class="note">Token generation & Nantuko Husk combat math</td>
+        </tr>
+        <tr>
+          <td class="rank">3</td>
+          <td class="player-name">Samwise</td>
+          <td class="record-cell loss">0 – 5</td>
+          <td class="note">Couldn't overcome mulligans & pinging pressure</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Post-Match Analysis</h2>
+
+  <p>Rick's performance was defined by patience — often waiting for Samwise or Joris to commit to the board before using instant-speed charms to blow out their combat math. His green/red core, bolstered by <em>Exalted Angel</em> as a devastating top-end finisher, gave him game against both aggressive and attrition-based strategies.</p>
+
+  <p>Joris turned in a respectable showing that highlighted the power of <em>Onslaught</em>'s tribal themes. His 2-1 record tells the story of a player who can compete with anyone on the circuit. The Round 1 loss to Rick was close, and his decisive victories over Samwise demonstrated sharp play and strong card evaluation in the sealed format.</p>
+
+  <p>Samwise, despite his experience, was simply unable to overcome the consistent pressure and early-game card loss. The five-card mulligan in Round 2 set a grim tone, and Rick's pinging engine in Rounds 3 and 4 offered no window for recovery. A night to forget — but a player of Samwise's caliber will be back.</p>
+
+  <div class="infobox">
+    <div class="infobox-title">Event Details</div>
+    <div class="infobox-row"><span class="label">Event</span><span>Onslaught-Portal Sealed</span></div>
+    <div class="infobox-row"><span class="label">Server</span><span>Argentum Game Server</span></div>
+    <div class="infobox-row"><span class="label">Players</span><span>3 (Rick, Joris, Samwise)</span></div>
+    <div class="infobox-row"><span class="label">Format</span><span>Sealed Deck</span></div>
+    <div class="infobox-row"><span class="label">Total Rounds</span><span>5</span></div>
+    <div class="infobox-row"><span class="label">Final Match End</span><span>21:48 UTC</span></div>
+    <div class="infobox-row"><span class="label">MVP</span><span>Rick (4-0 perfect sweep)</span></div>
+    <div class="infobox-row"><span class="label">Card of the Night</span><span>Embermage Goblin</span></div>
+  </div>
+
+  <p>Rick leaves the arena tonight as the man to beat. The Argentum circuit will be watching closely to see if anyone can snap his winning streak when the next scheduled rotation rolls around.</p>
+
+  <p><em>The Argentum Sports Network will have full coverage of the next event. Stay tuned.</em></p>
+</article>
+
+<div class="footer">
+  <strong>ARGENTUM SPORTS NETWORK</strong> &bull; Coverage you can trust &bull; &copy; 2026 ASN
+</div>
+
+</body>
+</html>
